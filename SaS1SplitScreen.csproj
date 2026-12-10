@@ -5,7 +5,7 @@
         <AssemblyName>amione.SaS1SplitScreen</AssemblyName>
         <Product>SaS1SplitScreen</Product>
         <ProductDescription>Gameplay and quality of life tweaks for Salt and Sanctuary</ProductDescription>
-        <Version>1.1.0</Version>
+        <Version>1.2.0</Version>
         <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
         <LangVersion>latest</LangVersion>
         <RestoreAdditionalProjectSources>
