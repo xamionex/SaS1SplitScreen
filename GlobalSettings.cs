@@ -25,7 +25,7 @@ namespace SaS1SplitScreen
                 "Enable the dormant split-screen co-op render path when local co-op starts.");
 
             IndependentDoors = cfg.Bind(section, "IndependentDoors", true,
-                "When enabled, walking through a layer door moves only the triggering player. The other player stays where they are.");
+                "When enabled, walking through a layer door moves only the triggering player. The other player stays where they are. Boss arena entry still pulls both players in.");
 
             AutoDisableWhenClose = cfg.Bind(section, "AutoDisableWhenClose", false,
                 "Temporarily switches back to the normal shared screen while the players are close together, and splits again as soon as they move apart. Close is decided by AutoDisableDistanceMode. Players on different layers are never merged.");

@@ -8,6 +8,7 @@ using ProjectTower.player;
 
 namespace SaS1SplitScreen
 {
+    [HarmonyPatch]
     internal static class SoundSplit
     {
         private static FieldInfo _bankField;

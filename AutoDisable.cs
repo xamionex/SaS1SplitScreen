@@ -11,6 +11,7 @@ using ProjectTower.player;
 
 namespace SaS1SplitScreen
 {
+    [HarmonyPatch]
     internal static class AutoDisable
     {
         private const float AutoFitX = 0.85f;

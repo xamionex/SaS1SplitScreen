@@ -8,6 +8,7 @@ using ProjectTower.player;
 
 namespace SaS1SplitScreen
 {
+    [HarmonyPatch]
     internal static class CameraTakeover
     {
         private static readonly string[] FinisherAnims =

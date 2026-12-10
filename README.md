@@ -30,6 +30,11 @@ This mod is part of the Salt and Sacrifice mod port for Salt and Sanctuary. It r
 - Only horizontal split is supported.
 - Steam remote co-op is unchanged. This is for local co-op.
 - Auto-disable and independent doors are new behavior and still need in-game verification.
+- Independent doors keep the triggering player on the new layer. The boss arena pull still moves
+  the other player into the arena.
+- The render target guard restores the backbuffer after each half. Without it the second half
+  leaves splitScreenTarg[1] bound, the composite and HUD draw into that half target, the backbuffer
+  stops updating and exiting while split disposes a target that is still bound.
 
 ## Build
 

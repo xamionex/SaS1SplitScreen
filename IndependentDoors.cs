@@ -6,20 +6,40 @@ using HarmonyLib;
 using Microsoft.Xna.Framework;
 using ProjectTower.character;
 using ProjectTower.character.update;
+using ProjectTower.director;
 using ProjectTower.player;
 
 namespace SaS1SplitScreen
 {
+    [HarmonyPatch]
     internal static class IndependentDoors
     {
         private static readonly MethodInfo MoveCoopMethod =
             AccessTools.Method(typeof(PlayerMgr), "MoveCoopCharToMainChar");
 
+        // The boss arena entry in CamMgr.Update still pulls the other player in. This flag is
+        // raised only for the duration of CamMgr.Update, so door and menu merges stay independent.
+        private static bool _allowMerge;
+
+        [HarmonyPatch(typeof(CamMgr), "Update")]
+        [HarmonyPrefix]
+        private static void CamMgr_Update_Prefix()
+        {
+            _allowMerge = true;
+        }
+
+        [HarmonyPatch(typeof(CamMgr), "Update")]
+        [HarmonyFinalizer]
+        private static void CamMgr_Update_Finalizer()
+        {
+            _allowMerge = false;
+        }
+
         [HarmonyPatch(typeof(PlayerMgr), "MoveCoopCharToMainChar")]
         [HarmonyPrefix]
         private static bool MoveCoopCharToMainChar_Prefix()
         {
-            return !SplitScreenState.IndependentDoorsActive;
+            return !SplitScreenState.IndependentDoorsActive || _allowMerge;
         }
 
         internal static void SetLocIfIndependent(Character c, Vector2 loc)

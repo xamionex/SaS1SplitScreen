@@ -8,6 +8,7 @@ using ProjectTower.player;
 
 namespace SaS1SplitScreen
 {
+    [HarmonyPatch]
     internal static class SplitScreenUI
     {
         internal static int HudOwnerId(int playerId)
@@ -72,7 +73,16 @@ namespace SaS1SplitScreen
             {
                 if (codes[i].opcode == OpCodes.Ldsfld && Equals(codes[i].operand, mainIdx))
                 {
-                    codes[i] = new CodeInstruction(OpCodes.Call, helper);
+                    // Keep the drawn player's ID on the stack and replace mainPlayerIdx with the
+                    // HUD owner for this half. Replacing the load outright would leave the
+                    // comparison with a single operand and invalid IL.
+                    var dup = new CodeInstruction(OpCodes.Dup)
+                    {
+                        labels = codes[i].labels,
+                        blocks = codes[i].blocks
+                    };
+                    codes[i] = dup;
+                    codes.Insert(i + 1, new CodeInstruction(OpCodes.Call, helper));
                     return true;
                 }
             }

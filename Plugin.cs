@@ -1,8 +1,16 @@
 using System;
+using System.Linq;
+using System.Reflection;
 using System.Runtime.CompilerServices;
 using BepInEx;
 using BepInEx.NET.Common;
 using HarmonyLib;
+using ProjectTower;
+using ProjectTower.audio;
+using ProjectTower.character.update;
+using ProjectTower.director;
+using ProjectTower.game;
+using ProjectTower.player;
 
 namespace SaS1SplitScreen
 {
@@ -31,8 +39,49 @@ namespace SaS1SplitScreen
             }
 
             HarmonyInstance.PatchAll();
+            VerifyPatch(typeof(GameDraw), "DrawGame", "finalizer");
+            VerifyPatch(typeof(Game1), "CreateTargs", "prefix");
+            VerifyPatch(typeof(Game1), "Draw", "finalizer");
+            VerifyPatch(typeof(PlayerMgr), "MoveCoopCharToMainChar", "prefix");
+            VerifyPatch(typeof(CharMovement), "Move", "transpiler");
+            VerifyPatch(typeof(CamMgr), "Update", "prefix");
+            VerifyPatch(typeof(CamMgr), "Update", "finalizer");
+            VerifyPatch(typeof(PlayerMgr), "Update", "prefix");
+            VerifyPatch(typeof(PlayerMgr), "Update", "postfix");
+            VerifyPatch(typeof(Sound), "Update", "postfix");
+            VerifyPatch(typeof(PlayerDraw), "Draw", "transpiler");
 
             Log.LogInfo(PluginInfo.PluginName + " v" + PluginInfo.PluginVersion + " loaded.");
+        }
+
+        private void VerifyPatch(Type type, string methodName, string kind)
+        {
+            MethodBase method = AccessTools.Method(type, methodName);
+            Patches info = method == null ? null : Harmony.GetPatchInfo(method);
+            int count = 0;
+            if (info != null)
+            {
+                switch (kind)
+                {
+                    case "prefix":
+                        count = info.Prefixes.Count(p => p.owner == HarmonyInstance.Id);
+                        break;
+                    case "postfix":
+                        count = info.Postfixes.Count(p => p.owner == HarmonyInstance.Id);
+                        break;
+                    case "finalizer":
+                        count = info.Finalizers.Count(p => p.owner == HarmonyInstance.Id);
+                        break;
+                    case "transpiler":
+                        count = info.Transpilers.Count(p => p.owner == HarmonyInstance.Id);
+                        break;
+                }
+            }
+
+            if (count > 0)
+                Log.LogInfo("[Split Screen] " + type.Name + "." + methodName + " " + kind + " active.");
+            else
+                Log.LogWarning("[Split Screen] " + type.Name + "." + methodName + " " + kind + " NOT active.");
         }
 
         [MethodImpl(MethodImplOptions.NoInlining)]
