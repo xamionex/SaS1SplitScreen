@@ -4,7 +4,6 @@ using HarmonyLib;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Audio;
 using ProjectTower.audio;
-using ProjectTower.player;
 
 namespace SaS1SplitScreen
 {
@@ -16,6 +15,7 @@ namespace SaS1SplitScreen
         private static FieldInfo _locField;
         private static bool _initTried;
         private static bool _initOk;
+        private static bool _invalidPanLogged;
 
         [HarmonyPatch(typeof(Sound), "Update")]
         [HarmonyPostfix]
@@ -23,7 +23,10 @@ namespace SaS1SplitScreen
         {
             if (!SplitScreenState.SplitActive)
                 return;
-            if (GlobalSettings.SoundSplit == null || !GlobalSettings.SoundSplit.Value)
+
+            bool centralized = GlobalSettings.SoundCentralized != null && GlobalSettings.SoundCentralized.Value;
+            bool splitPanning = GlobalSettings.SoundSplit != null && GlobalSettings.SoundSplit.Value;
+            if (!centralized && !splitPanning)
                 return;
 
             try
@@ -35,13 +38,8 @@ namespace SaS1SplitScreen
                 if (bank == null)
                     return;
 
-                Player p1 = SplitScreenState.MainPlayer;
-                Player p2 = SplitScreenState.CoopPlayer;
-                if (p1?.camMgr == null || p2?.camMgr == null)
+                if (SplitScreenState.MainPlayer?.camMgr == null || SplitScreenState.CoopPlayer?.camMgr == null)
                     return;
-
-                float center1 = p1.camMgr.scroll.X;
-                float center2 = p2.camMgr.scroll.X;
 
                 for (int i = 0; i < bank.Length; i++)
                 {
@@ -50,16 +48,20 @@ namespace SaS1SplitScreen
                         continue;
 
                     var cue = _cueField.GetValue(entry) as SoundEffectInstance;
-                    if (cue == null)
+                    if (cue == null || cue.State != SoundState.Playing)
                         continue;
 
                     var loc = (Vector2)_locField.GetValue(entry);
-                    float nearest = Math.Abs(loc.X - center1) <= Math.Abs(loc.X - center2) ? center1 : center2;
-                    float pan = (loc.X - nearest) / 1280f;
-                    if (pan > 1f)
-                        pan = 1f;
-                    if (pan < -1f)
-                        pan = -1f;
+                    float pan = centralized ? 0f : SoundScope.PanFor(loc);
+                    if (float.IsNaN(pan) || float.IsInfinity(pan))
+                    {
+                        if (!_invalidPanLogged)
+                        {
+                            _invalidPanLogged = true;
+                            Warn("Invalid split pan skipped for a sound cue.");
+                        }
+                        continue;
+                    }
                     cue.Pan = pan;
                 }
             }
@@ -100,7 +102,7 @@ namespace SaS1SplitScreen
                 }
 
                 _initOk = true;
-                Info("Split sound patch applied.");
+                Info("Split sound audio control applied.");
                 return true;
             }
             catch (Exception ex)

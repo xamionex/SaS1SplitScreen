@@ -13,6 +13,7 @@ namespace SaS1SplitScreen
         internal static ConfigEntry<bool> AutoDisableInBossFights;
         internal static ConfigEntry<string> AutoDisableDistanceMode;
         internal static ConfigEntry<int> AutoDisableCustomDistance;
+        internal static ConfigEntry<bool> SoundCentralized;
         internal static ConfigEntry<bool> SoundSplit;
 
         internal static readonly string[] DistanceModes = { ModeScreenWidth, ModeCustomDistance };
@@ -43,8 +44,11 @@ namespace SaS1SplitScreen
                     "Used when AutoDisableDistanceMode is Custom Distance. Straight-line distance between the two characters in meters. A meter is the height of a player divided by 1.8.",
                     new AcceptableValueRange<int>(1, 50)));
 
+            SoundCentralized = cfg.Bind(section, "SoundCentralized", true,
+                "When the view is split, play all 3D sounds centered for both players. Turn this off to use Split Sound Panning.");
+
             SoundSplit = cfg.Bind(section, "SoundSplit", true,
-                "When the view is split, pan 3D sounds relative to the nearer player instead of the midpoint between both players.");
+                "When Centered Audio is off, pan 3D sounds into the screen half of the nearer player (P1 left, P2 right). Positional sounds near the co-op player play regardless of the audio settings.");
         }
     }
 }

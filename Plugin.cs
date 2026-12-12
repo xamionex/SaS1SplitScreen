@@ -10,6 +10,7 @@ using ProjectTower.audio;
 using ProjectTower.character.update;
 using ProjectTower.director;
 using ProjectTower.game;
+using ProjectTower.map;
 using ProjectTower.player;
 
 namespace SaS1SplitScreen
@@ -49,6 +50,8 @@ namespace SaS1SplitScreen
             VerifyPatch(typeof(PlayerMgr), "Update", "prefix");
             VerifyPatch(typeof(PlayerMgr), "Update", "postfix");
             VerifyPatch(typeof(Sound), "Update", "postfix");
+            VerifyPatch(typeof(Sound), "Play3DSound", "transpiler");
+            VerifyPatch(typeof(PortalGlowMgr), "Draw", "prefix");
             VerifyPatch(typeof(PlayerDraw), "Draw", "transpiler");
 
             Log.LogInfo(PluginInfo.PluginName + " v" + PluginInfo.PluginVersion + " loaded.");
@@ -89,8 +92,10 @@ namespace SaS1SplitScreen
         {
             SaS1ModOptions.SaS1ModOptions.RegisterConfig(GlobalSettings.SplitscreenEnabled, "Split Screen",
                 "Display", "Enabled", 1);
+            SaS1ModOptions.SaS1ModOptions.RegisterConfig(GlobalSettings.SoundCentralized, "Split Screen",
+                "Display", "Centralized Audio", 2);
             SaS1ModOptions.SaS1ModOptions.RegisterConfig(GlobalSettings.SoundSplit, "Split Screen",
-                "Display", "Split Sound Panning", 2);
+                "Display", "Split Sound Panning", 3);
 
             SaS1ModOptions.SaS1ModOptions.RegisterConfig(GlobalSettings.IndependentDoors, "Split Screen",
                 "Auto-Disable", "Allow P1/2 to travel through doors independently", 1);
