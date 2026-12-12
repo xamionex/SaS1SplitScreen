@@ -1,7 +1,9 @@
 using System;
+using System.IO;
 using System.Linq;
 using System.Reflection;
 using System.Runtime.CompilerServices;
+using System.Timers;
 using BepInEx;
 using BepInEx.NET.Common;
 using HarmonyLib;
@@ -21,11 +23,15 @@ namespace SaS1SplitScreen
     {
         internal static SaS1SplitScreen Instance;
 
+        private FileSystemWatcher _configWatcher;
+        private Timer _debounceTimer;
+
         public override void Load()
         {
             Instance = this;
 
             GlobalSettings.Bind(Config);
+            StartConfigWatcher();
             SplitScreenPatches.Init();
 
             var modOptionsType = Type.GetType("SaS1ModOptions.SaS1ModOptions, amione.SaS1ModOptions");
@@ -55,6 +61,46 @@ namespace SaS1SplitScreen
             VerifyPatch(typeof(PlayerDraw), "Draw", "transpiler");
 
             Log.LogInfo(PluginInfo.PluginName + " v" + PluginInfo.PluginVersion + " loaded.");
+        }
+
+        private void StartConfigWatcher()
+        {
+            var configDirectory = Path.GetDirectoryName(Config.ConfigFilePath);
+            var configFileName = Path.GetFileName(Config.ConfigFilePath);
+            if (string.IsNullOrEmpty(configDirectory) || string.IsNullOrEmpty(configFileName))
+                return;
+
+            _configWatcher = new FileSystemWatcher(configDirectory, configFileName)
+            {
+                NotifyFilter = NotifyFilters.LastWrite | NotifyFilters.Size,
+                EnableRaisingEvents = true
+            };
+            _configWatcher.Changed += OnConfigFileChanged;
+
+            _debounceTimer = new Timer(1000.0) { AutoReset = false };
+            _debounceTimer.Elapsed += OnConfigReload;
+        }
+
+        private void OnConfigFileChanged(object sender, FileSystemEventArgs e)
+        {
+            if (_debounceTimer == null)
+                return;
+
+            _debounceTimer.Stop();
+            _debounceTimer.Start();
+        }
+
+        private void OnConfigReload(object sender, ElapsedEventArgs e)
+        {
+            try
+            {
+                Config.Reload();
+                Log.LogInfo("Configuration reloaded.");
+            }
+            catch (Exception ex)
+            {
+                Log.LogError("Configuration reload failed: " + ex);
+            }
         }
 
         private void VerifyPatch(Type type, string methodName, string kind)
@@ -111,6 +157,18 @@ namespace SaS1SplitScreen
 
         public override bool Unload()
         {
+            if (_configWatcher != null)
+            {
+                _configWatcher.Dispose();
+                _configWatcher = null;
+            }
+
+            if (_debounceTimer != null)
+            {
+                _debounceTimer.Dispose();
+                _debounceTimer = null;
+            }
+
             HarmonyInstance.UnpatchSelf();
             return true;
         }

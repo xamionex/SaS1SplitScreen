@@ -32,7 +32,7 @@ namespace SaS1SplitScreen
                 "Temporarily switches back to the normal shared screen while the players are close together, and splits again as soon as they move apart. Close is decided by AutoDisableDistanceMode. Players on different layers are never merged.");
 
             AutoDisableInBossFights = cfg.Bind(section, "AutoDisableInBossFights", true,
-                "Temporarily switches back to the normal shared screen whenever the game takes over the camera: boss intros, arenas, focus shots, deaths, level-up messages and resting. Only happens while the players are close. Players who are far apart keep their own halves.");
+                "Temporarily switches back to the normal shared screen while the game takes over the camera: boss intros, arenas, focus shots, deaths and level-up messages. The shared view holds until the takeover ends, even if the players drift apart; boss arenas have walls. The merge still starts only while the players are close.");
 
             AutoDisableDistanceMode = cfg.Bind(section, "AutoDisableDistanceMode", ModeScreenWidth,
                 new ConfigDescription(

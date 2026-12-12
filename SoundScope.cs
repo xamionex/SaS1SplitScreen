@@ -95,7 +95,7 @@ namespace SaS1SplitScreen
 
         /// <summary>
         ///     Pans a sound into the half of the player it belongs to.
-        ///     P1 owns the left half (-1 to 0) and P2 the right half (0 to 1), matching the horizontal split composite.
+        ///     P1 owns the left half (-1 to 0) and P2 the right half (0 to 1), matching the left/right split composite.
         /// </summary>
         internal static float PanFor(Vector2 loc)
         {

@@ -1,0 +1,19 @@
+[size=4][b]Enables the split-screen co-op render path that already exists in Salt and Sanctuary but was never enabled. This is an unfinished vanilla path, so expect rough edges in menus, dialogs and HUD elements.[/b][/size]
+
+[size=4][b]Features[/b][/size]
+[list]
+[*]Left/right split for local co-op. Only left/right is supported, and Steam remote co-op is unchanged.[/*]
+[*]Zoom is always shared while split. Player 1's camera sets the zoom for both halves, including during boss intros and arena takeovers.[/*]
+[*]Reuses the vanilla render targets, viewport and camera setup.[/*]
+[*]Auto-disable near shared views, when the game takes over the camera, or when the setting is turned off.[/*]
+[*]A boss or camera takeover keeps the shared view until it ends; the merge starts only while the players are close.[/*]
+[*]Independent layer doors keep the triggering player on the new layer. The boss arena pull still moves the other player into the arena.[/*]
+[*]Per-half camera takeover and per-half HUD fixes.[/*]
+[*]Split-aware 3D sound with P2 layer audio and centralized or per-half panning.[/*]
+[*]An uninitialized P2 camera starts on the co-op character instead of the map origin.[/*]
+[*]Settings in Mod Options under the Split Screen tab, or in BepInEx/config/amione.SaS1SplitScreen.cfg.[/*]
+[/list]
+
+[size=4][b]Installation instructions[/b][/size]
+[b][url=https://github.com/xamionex/SaltedBepInEx]Requires SaltedBepInEx: https://github.com/xamionex/SaltedBepInEx[/url][/b]
+Extract the zip into the game folder, or place the mod folder in BepInEx/plugins/SaS1SplitScreen/ after SaltedBepInEx is installed.

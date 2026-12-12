@@ -3,7 +3,6 @@ using HarmonyLib;
 using ProjectTower.character;
 using ProjectTower.director;
 using ProjectTower.gamestate;
-using ProjectTower.map;
 using ProjectTower.player;
 
 namespace SaS1SplitScreen
@@ -55,18 +54,15 @@ namespace SaS1SplitScreen
                 return "arena";
 
             Character c = SplitScreenState.GetCharacter(p);
-            if (c != null)
-            {
-                if (IsFinisher(c))
-                    return "finisher";
-                if (InSanctuary(c))
-                    return "resting";
-            }
+            if (c != null && IsFinisher(c))
+                return "finisher";
 
+            // Standing in a sanctuary is not a camera takeover in SaS1, unlike the brief restock
+            // frame in SaS2. Do not merge the view just because both players are resting.
             return null;
         }
 
-        internal static bool IsFinisher(Character c)
+        private static bool IsFinisher(Character c)
         {
             if (c == null || c.anim == null)
                 return false;
@@ -75,25 +71,6 @@ namespace SaS1SplitScreen
             foreach (string name in FinisherAnims)
                 if (anim == name)
                     return true;
-
-            return false;
-        }
-
-        private static bool InSanctuary(Character c)
-        {
-            if (MapMgr.sanctuaryMgr?.sanctuaries == null)
-                return false;
-
-            int x = (int)(c.loc.X / 64f);
-            int y = (int)(c.loc.Y / 32f);
-            foreach (var sanctuary in MapMgr.sanctuaryMgr.sanctuaries)
-            {
-                if (sanctuary == null)
-                    continue;
-                if (x >= sanctuary.left && x <= sanctuary.right && y >= sanctuary.top &&
-                    y <= sanctuary.bottom + 1)
-                    return true;
-            }
 
             return false;
         }

@@ -135,13 +135,22 @@ namespace SaS1SplitScreen
                 return;
             }
 
+            // While the game owns the camera, keep the shared view even if the players drift
+            // outside the fit test. Boss arenas have walls and a takeover camera should not flip
+            // back to split in the middle of the fight or cutscene.
+            if (onTakeover && takeover != null)
+            {
+                _autoReleasing = false;
+                return;
+            }
+
             if (!Within(1f))
             {
                 SetAutoDisabled(false, sameLayer ? "players moved apart" : "players are on different layers");
                 return;
             }
 
-            if (onClose || takeover != null)
+            if (onClose)
             {
                 _autoReleasing = false;
                 return;
@@ -169,11 +178,13 @@ namespace SaS1SplitScreen
         {
             if (p == null)
                 return false;
-            if (p.playerInv != null && p.playerInv.active)
+
+            // Covers the inventory, dialogs and the fast-travel window. Mod menus are not part of
+            // the vanilla predicate, so keep the high-level check.
+            if (p.CheckingInv())
                 return true;
-            if (p.menuMgr != null && p.menuMgr.curLev >= 44)
-                return true;
-            return HUD.IsDialogActive(p);
+
+            return p.menuMgr != null && p.menuMgr.curLev >= 44;
         }
 
         private static void SetAutoDisabled(bool value, string reason)

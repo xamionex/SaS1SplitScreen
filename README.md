@@ -10,10 +10,13 @@ This mod is part of the Salt and Sacrifice mod port for Salt and Sanctuary. It r
 
 ## Features
 
-- Horizontal split for local co-op.
+- Left/right split for local co-op.
+- Zoom is always shared while split. Player 1's camera sets the zoom for both halves, including
+  during boss intros and arena takeovers. There is no per-player zoom setting.
 - Reuses the vanilla render targets, viewport and camera setup.
 - Auto-disable near shared views, when the game takes over the camera, or when the setting is
-  turned off.
+  turned off. A boss or camera takeover keeps the shared view until it ends; the merge starts
+  only while the players are close.
 - Independent layer doors, per-half camera takeover, split-aware 3D sound (P2 layer audio,
   centralized or per-half panning) and per-half HUD fixes.
 - Settings live in Mod Options under the Split Screen tab, or in the BepInEx config file.
@@ -21,16 +24,17 @@ This mod is part of the Salt and Sacrifice mod port for Salt and Sanctuary. It r
 ## Install
 
 1. Install SaltedBepInEx and check that the game starts through `run_bepinex.sh`.
-2. Copy `amione.SaS1SplitScreen.dll` into `BepInEx/plugins`.
+2. Copy `amione.SaS1SplitScreen.dll` into `BepInEx/plugins/SaS1SplitScreen/`.
 3. Start a local co-op game. Disable the setting in Mods to return to the shared screen.
 
 ## Notes
 
 - This enables an unfinished vanilla path. Expect rough edges in menus, dialogs, HUD elements
   and boss effects.
-- Only horizontal split is supported.
+- Only the left/right split is supported.
 - Steam remote co-op is unchanged. This is for local co-op.
-- Auto-disable and independent doors are new behavior and still need in-game verification.
+- Auto-disable and independent doors are new behavior. The six checks below and the independent
+  door handoff are still pending.
 - Independent doors keep the triggering player on the new layer. The boss arena pull still moves
   the other player into the arena.
 - Portal glow lists are kept per player, so indoor and outdoor door glows stay visible in P2's half
@@ -44,6 +48,23 @@ This mod is part of the Salt and Sacrifice mod port for Salt and Sanctuary. It r
 - The render target guard restores the backbuffer after each half. Without it the second half
   leaves splitScreenTarg[1] bound, the composite and HUD draw into that half target, the backbuffer
   stops updating and exiting while split disposes a target that is still bound.
+- The SaS2 F11 views and render-pass diagnostics are not ported. This mod has no diagnostics
+  setting.
+
+## In-game checks
+
+1. Enable split while P2 is far away. The P2 half must start on P2 with no pan from the map
+   origin.
+2. A boss intro triggered by P2 starts from P1's camera correctly, the cutscene scroll does not
+   double-advance, and fast travel does not auto-merge mid-warp.
+3. P2 enters a boss arena while P1 is far and not in another arena. The boss fight must start and
+   P1 must be pulled in.
+4. P1 sits at a sanctuary and P2 walks to the first tower boss. The boss must spawn and the fight
+   must start.
+5. With Auto-Disable When Close off, resting at a sanctuary with both players together must keep
+   the split view.
+6. During a boss takeover, moving the players apart must keep the shared view until the takeover
+   ends.
 
 ## Build
 
