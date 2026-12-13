@@ -56,6 +56,8 @@ namespace SaS1SplitScreen
             VerifyPatch(typeof(Game1), "CreateTargs", "prefix");
             VerifyPatch(typeof(Game1), "Draw", "finalizer");
             VerifyPatch(typeof(PlayerMgr), "MoveCoopCharToMainChar", "prefix");
+            VerifyPatch(typeof(PlayerMgr), "CloseCoopPlayers", "prefix");
+            VerifyPatch(typeof(PlayerMgr), "CloseCoopPlayers", "finalizer");
             VerifyPatch(typeof(CharMovement), "Move", "transpiler");
             VerifyPatch(typeof(CamMgr), "Update", "prefix");
             VerifyPatch(typeof(CamMgr), "Update", "finalizer");

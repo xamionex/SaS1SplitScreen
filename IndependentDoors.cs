@@ -18,8 +18,12 @@ namespace SaS1SplitScreen
             AccessTools.Method(typeof(PlayerMgr), "MoveCoopCharToMainChar");
 
         // The boss arena entry in CamMgr.Update still pulls the other player in. This flag is
-        // raised only for the duration of CamMgr.Update, so door and menu merges stay independent.
+        // raised only for the duration of CamMgr.Update, so door and screen-edge merges stay independent.
         private static bool _allowMerge;
+
+        // Menu teleports go through CloseCoopPlayers, which calls MoveCoopCharToMainChar directly.
+        // Allow that path so closing a menu reunites the players unless SaS1Tweaks suppresses it.
+        private static bool _allowMenuMerge;
 
         [HarmonyPatch(typeof(CamMgr), "Update")]
         [HarmonyPrefix]
@@ -35,11 +39,25 @@ namespace SaS1SplitScreen
             _allowMerge = false;
         }
 
+        [HarmonyPatch(typeof(PlayerMgr), "CloseCoopPlayers")]
+        [HarmonyPrefix]
+        private static void CloseCoopPlayers_Prefix()
+        {
+            _allowMenuMerge = true;
+        }
+
+        [HarmonyPatch(typeof(PlayerMgr), "CloseCoopPlayers")]
+        [HarmonyFinalizer]
+        private static void CloseCoopPlayers_Finalizer()
+        {
+            _allowMenuMerge = false;
+        }
+
         [HarmonyPatch(typeof(PlayerMgr), "MoveCoopCharToMainChar")]
         [HarmonyPrefix]
         private static bool MoveCoopCharToMainChar_Prefix()
         {
-            return !SplitScreenState.IndependentDoorsActive || _allowMerge;
+            return !SplitScreenState.IndependentDoorsActive || _allowMerge || _allowMenuMerge;
         }
 
         internal static void SetLocIfIndependent(Character c, Vector2 loc)
