@@ -1,3 +1,4 @@
+using System.IO;
 using BepInEx.Configuration;
 
 namespace SaS1SplitScreen
@@ -17,7 +18,10 @@ namespace SaS1SplitScreen
         internal static ConfigEntry<bool> SoundCentralized;
         internal static ConfigEntry<bool> SoundSplit;
         internal static ConfigEntry<bool> SellswordSanctuaries;
+        internal static ConfigEntry<bool> MenuScalingEnabled;
+        internal static ConfigEntry<float> MenuScale;
         internal static ConfigEntry<float> SkillTreeScale;
+        internal static bool MenuScalingWasConfigured;
         internal static ConfigEntry<string> SyncProgress;
         internal static ConfigEntry<string> LootType;
         internal static ConfigEntry<string> SanctuarySync;
@@ -75,6 +79,15 @@ namespace SaS1SplitScreen
             SoundSplit = cfg.Bind(section, "SoundSplit", true,
                 "When Centered Audio is off, pan 3D sounds into the screen half of the nearer player (P1 left, P2 right). Positional sounds near the co-op player play regardless of the audio settings.");
 
+            MenuScalingWasConfigured = HasKey(cfg, "MenuScalingEnabled");
+            MenuScalingEnabled = cfg.Bind(section, "MenuScalingEnabled", false,
+                "Shrink the in-game menus while the view is split. On by default at 720p or lower when the setting is first created, off at higher resolutions. The skill tree has its own scale.");
+
+            MenuScale = cfg.Bind(section, "MenuScale", 0.85f,
+                new ConfigDescription(
+                    "Scale of the in-game menus except the skill tree while the view is split and Menu Scaling is on. 100% is the vanilla size.",
+                    new AcceptableValueRange<float>(0.5f, 1f)));
+
             SellswordSanctuaries = cfg.Bind(section, "SellswordSanctuaries", true,
                 "Let Player 2 use the sanctuary statue's options as a sellsword while local co-op is active. Off keeps the game's sellsword cannot alter sanctuaries message.");
 
@@ -102,6 +115,20 @@ namespace SaS1SplitScreen
                 new ConfigDescription(
                     "Which character saves are written when Player 2 leaves an in-game co-op session. The normal quit menu saves are handled by the game separately.",
                     new AcceptableValueList<string>(LeaveModes)));
+        }
+
+        private static bool HasKey(ConfigFile cfg, string key)
+        {
+            try
+            {
+                return cfg != null && !string.IsNullOrEmpty(cfg.ConfigFilePath)
+                    && File.Exists(cfg.ConfigFilePath)
+                    && File.ReadAllText(cfg.ConfigFilePath).Contains(key);
+            }
+            catch
+            {
+                return false;
+            }
         }
     }
 }

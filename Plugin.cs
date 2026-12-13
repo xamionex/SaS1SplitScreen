@@ -20,7 +20,6 @@ using ProjectTower.menu.levels.createCharacter;
 using ProjectTower.map.pickups;
 using ProjectTower.map.triggers;
 using ProjectTower.player;
-using ProjectTower.player.dialog.levels;
 using ProjectTower.storage;
 
 namespace SaS1SplitScreen
@@ -72,7 +71,8 @@ namespace SaS1SplitScreen
             VerifyPatch(typeof(MenuMgr), "Update", "prefix");
             VerifyPatch(typeof(MenuMgr), "Update", "postfix");
             VerifyPatch(typeof(MenuMgr), "Draw", "prefix");
-            VerifyPatch(typeof(MenuSkillTree), "Draw", "prefix");
+            VerifyPatch(typeof(PlayerInv), "Draw", "prefix");
+            VerifyPatch(typeof(PlayerDialog), "Draw", "prefix");
             VerifyPatch(typeof(HUD), "AddModalDialog", "prefix");
             VerifyPatch(typeof(HUD), "DrawModalDialog", "prefix");
             VerifyPatch(typeof(HUD), "DrawModalDialog", "postfix");
@@ -180,8 +180,12 @@ namespace SaS1SplitScreen
                 "Display", "Enabled", 1);
             SaS1ModOptions.SaS1ModOptions.RegisterConfig(GlobalSettings.JoinFromMainMenu, "Split Screen",
                 "Display", "Player 2 Joins From Main Menu", 4);
+            SaS1ModOptions.SaS1ModOptions.RegisterConfig(GlobalSettings.MenuScalingEnabled, "Split Screen",
+                "Display", "Menu Scaling", 5);
+            SaS1ModOptions.SaS1ModOptions.RegisterConfig(GlobalSettings.MenuScale, "Split Screen",
+                "Display", "Scaling of Menus", 6, false, null, true);
             SaS1ModOptions.SaS1ModOptions.RegisterConfig(GlobalSettings.SkillTreeScale, "Split Screen",
-                "Display", "Skill Tree Scale", 5, false, null, true);
+                "Display", "Skill Tree Scale", 7, false, null, true);
             SaS1ModOptions.SaS1ModOptions.RegisterConfig(GlobalSettings.SoundCentralized, "Split Screen",
                 "Display", "Centralized Audio", 2);
             SaS1ModOptions.SaS1ModOptions.RegisterConfig(GlobalSettings.SoundSplit, "Split Screen",
