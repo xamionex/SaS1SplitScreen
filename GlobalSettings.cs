@@ -16,6 +16,8 @@ namespace SaS1SplitScreen
         internal static ConfigEntry<int> AutoDisableCustomDistance;
         internal static ConfigEntry<bool> SoundCentralized;
         internal static ConfigEntry<bool> SoundSplit;
+        internal static ConfigEntry<bool> SellswordSanctuaries;
+        internal static ConfigEntry<float> SkillTreeScale;
         internal static ConfigEntry<string> SyncProgress;
         internal static ConfigEntry<string> LootType;
         internal static ConfigEntry<string> SanctuarySync;
@@ -72,6 +74,14 @@ namespace SaS1SplitScreen
 
             SoundSplit = cfg.Bind(section, "SoundSplit", true,
                 "When Centered Audio is off, pan 3D sounds into the screen half of the nearer player (P1 left, P2 right). Positional sounds near the co-op player play regardless of the audio settings.");
+
+            SellswordSanctuaries = cfg.Bind(section, "SellswordSanctuaries", true,
+                "Let Player 2 use the sanctuary statue's options as a sellsword while local co-op is active. Off keeps the game's sellsword cannot alter sanctuaries message.");
+
+            SkillTreeScale = cfg.Bind(section, "SkillTreeScale", 0.85f,
+                new ConfigDescription(
+                    "Skill tree scale while the view is split. 100% is the vanilla size.",
+                    new AcceptableValueRange<float>(0.5f, 1f)));
 
             SyncProgress = cfg.Bind(section, "SyncProgress", ModeMerge,
                 new ConfigDescription(

@@ -12,6 +12,7 @@ using ProjectTower.audio;
 using ProjectTower.character.update;
 using ProjectTower.director;
 using ProjectTower.game;
+using ProjectTower.hud;
 using ProjectTower.map;
 using ProjectTower.menu;
 using ProjectTower.menu.levels;
@@ -19,6 +20,7 @@ using ProjectTower.menu.levels.createCharacter;
 using ProjectTower.map.pickups;
 using ProjectTower.map.triggers;
 using ProjectTower.player;
+using ProjectTower.player.dialog.levels;
 using ProjectTower.storage;
 
 namespace SaS1SplitScreen
@@ -70,6 +72,10 @@ namespace SaS1SplitScreen
             VerifyPatch(typeof(MenuMgr), "Update", "prefix");
             VerifyPatch(typeof(MenuMgr), "Update", "postfix");
             VerifyPatch(typeof(MenuMgr), "Draw", "prefix");
+            VerifyPatch(typeof(MenuSkillTree), "Draw", "prefix");
+            VerifyPatch(typeof(HUD), "AddModalDialog", "prefix");
+            VerifyPatch(typeof(HUD), "DrawModalDialog", "prefix");
+            VerifyPatch(typeof(HUD), "DrawModalDialog", "postfix");
             VerifyPatch(typeof(GameDraw), "DrawMenu", "prefix");
             VerifyPatch(typeof(GameDraw), "DrawMenu", "postfix");
             VerifyPatch(typeof(GameUpdate), "Update", "prefix");
@@ -174,6 +180,8 @@ namespace SaS1SplitScreen
                 "Display", "Enabled", 1);
             SaS1ModOptions.SaS1ModOptions.RegisterConfig(GlobalSettings.JoinFromMainMenu, "Split Screen",
                 "Display", "Player 2 Joins From Main Menu", 4);
+            SaS1ModOptions.SaS1ModOptions.RegisterConfig(GlobalSettings.SkillTreeScale, "Split Screen",
+                "Display", "Skill Tree Scale", 5, false, null, true);
             SaS1ModOptions.SaS1ModOptions.RegisterConfig(GlobalSettings.SoundCentralized, "Split Screen",
                 "Display", "Centralized Audio", 2);
             SaS1ModOptions.SaS1ModOptions.RegisterConfig(GlobalSettings.SoundSplit, "Split Screen",
@@ -189,6 +197,9 @@ namespace SaS1SplitScreen
                 "Auto-Disable", "Auto-Disable Distance", 4, false, GlobalSettings.DistanceModes);
             SaS1ModOptions.SaS1ModOptions.RegisterConfig(GlobalSettings.AutoDisableCustomDistance, "Split Screen",
                 "Auto-Disable", "Custom Distance (meters)", 5);
+
+            SaS1ModOptions.SaS1ModOptions.RegisterConfig(GlobalSettings.SellswordSanctuaries, "Split Screen",
+                "Co-op", "Sellsword Can Alter Sanctuaries", 1);
 
             SaS1ModOptions.SaS1ModOptions.RegisterConfig(GlobalSettings.SyncProgress, "Split Screen",
                 "Co-op Progress", "Sync Progress", 1, false, GlobalSettings.ProgressModes);
