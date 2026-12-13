@@ -16,6 +16,25 @@ namespace SaS1SplitScreen
         internal static ConfigEntry<int> AutoDisableCustomDistance;
         internal static ConfigEntry<bool> SoundCentralized;
         internal static ConfigEntry<bool> SoundSplit;
+        internal static ConfigEntry<string> SyncProgress;
+        internal static ConfigEntry<string> LootType;
+        internal static ConfigEntry<string> SanctuarySync;
+        internal static ConfigEntry<string> SaveOnLeave;
+
+        internal const string ModeVanilla = "Vanilla";
+        internal const string ModeMerge = "Merge";
+        internal const string ModeReplace = "Replace";
+        internal const string ModeShared = "Shared";
+        internal const string ModePersonal = "Personal";
+        internal const string LeaveOff = "Off";
+        internal const string LeavePlayer1 = "Only Player 1";
+        internal const string LeavePlayer2 = "Only Player 2";
+        internal const string LeaveBoth = "Both Players";
+
+        internal static readonly string[] ProgressModes = { ModeVanilla, ModeMerge, ModeReplace };
+        internal static readonly string[] LootModes = { ModeVanilla, ModeShared, ModePersonal };
+        internal static readonly string[] SanctuaryModes = { ModeVanilla, ModeMerge, ModeReplace };
+        internal static readonly string[] LeaveModes = { LeaveOff, LeavePlayer1, LeavePlayer2, LeaveBoth };
 
         internal static readonly string[] DistanceModes = { ModeScreenWidth, ModeCustomDistance };
 
@@ -53,6 +72,26 @@ namespace SaS1SplitScreen
 
             SoundSplit = cfg.Bind(section, "SoundSplit", true,
                 "When Centered Audio is off, pan 3D sounds into the screen half of the nearer player (P1 left, P2 right). Positional sounds near the co-op player play regardless of the audio settings.");
+
+            SyncProgress = cfg.Bind(section, "SyncProgress", ModeMerge,
+                new ConfigDescription(
+                    "How the host's world progress and checkpoint are copied into Player 2's save when local co-op saves. Vanilla keeps the stock sellsword save behavior. Merge keeps Player 2's own progress and adds the host's. Replace overwrites Player 2's world progress and checkpoint with the host's.",
+                    new AcceptableValueList<string>(ProgressModes)));
+
+            LootType = cfg.Bind(section, "LootType", ModeShared,
+                new ConfigDescription(
+                    "How chest, map and enemy pickups are handled when both players are local. Vanilla keeps the sellsword salt/shard replacement. Shared gives both players a copy of every pickup. Personal gives each player the item they pick; keys and brands are still shared.",
+                    new AcceptableValueList<string>(LootModes)));
+
+            SanctuarySync = cfg.Bind(section, "SanctuarySync", ModeMerge,
+                new ConfigDescription(
+                    "How the host's claimed sanctuaries, pilgrims and visit counts are copied into Player 2's save. Vanilla keeps Player 2's table. Merge keeps Player 2's own claims and adds the host's. Replace uses the host's table.",
+                    new AcceptableValueList<string>(SanctuaryModes)));
+
+            SaveOnLeave = cfg.Bind(section, "SaveOnLeave", LeaveBoth,
+                new ConfigDescription(
+                    "Which character saves are written when Player 2 leaves an in-game co-op session. The normal quit menu saves are handled by the game separately.",
+                    new AcceptableValueList<string>(LeaveModes)));
         }
     }
 }

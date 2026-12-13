@@ -16,7 +16,10 @@ using ProjectTower.map;
 using ProjectTower.menu;
 using ProjectTower.menu.levels;
 using ProjectTower.menu.levels.createCharacter;
+using ProjectTower.map.pickups;
+using ProjectTower.map.triggers;
 using ProjectTower.player;
+using ProjectTower.storage;
 
 namespace SaS1SplitScreen
 {
@@ -67,7 +70,15 @@ namespace SaS1SplitScreen
             VerifyPatch(typeof(MenuMgr), "Draw", "prefix");
             VerifyPatch(typeof(GameDraw), "DrawMenu", "prefix");
             VerifyPatch(typeof(GameDraw), "DrawMenu", "postfix");
+            VerifyPatch(typeof(GameUpdate), "Update", "prefix");
             VerifyPatch(typeof(GameUpdate), "Update", "postfix");
+            VerifyPatch(typeof(Player), "WriteCharSave", "postfix");
+            VerifyPatch(typeof(StorageJob), "Init", "postfix");
+            VerifyPatch(typeof(Player), "Deactivate", "prefix");
+            VerifyPatch(typeof(Pickup), "AddToInv", "prefix");
+            VerifyPatch(typeof(Pickup), "AddToInv", "postfix");
+            VerifyPatch(typeof(Pickup), "CheckIsShared", "postfix");
+            VerifyPatch(typeof(Arena), "Update", "postfix");
             VerifyPatch(typeof(Main), "Select", "prefix");
             VerifyPatch(typeof(Main), "Cancel", "prefix");
             VerifyPatch(typeof(CharListLevel), "Select", "prefix");
@@ -176,6 +187,15 @@ namespace SaS1SplitScreen
                 "Auto-Disable", "Auto-Disable Distance", 4, false, GlobalSettings.DistanceModes);
             SaS1ModOptions.SaS1ModOptions.RegisterConfig(GlobalSettings.AutoDisableCustomDistance, "Split Screen",
                 "Auto-Disable", "Custom Distance (meters)", 5);
+
+            SaS1ModOptions.SaS1ModOptions.RegisterConfig(GlobalSettings.SyncProgress, "Split Screen",
+                "Co-op Progress", "Sync Progress", 1, false, GlobalSettings.ProgressModes);
+            SaS1ModOptions.SaS1ModOptions.RegisterConfig(GlobalSettings.LootType, "Split Screen",
+                "Co-op Progress", "Loot Type", 2, false, GlobalSettings.LootModes);
+            SaS1ModOptions.SaS1ModOptions.RegisterConfig(GlobalSettings.SanctuarySync, "Split Screen",
+                "Co-op Progress", "Sanctuary Sync", 3, false, GlobalSettings.SanctuaryModes);
+            SaS1ModOptions.SaS1ModOptions.RegisterConfig(GlobalSettings.SaveOnLeave, "Split Screen",
+                "Co-op Progress", "Save Characters on Leave", 4, false, GlobalSettings.LeaveModes);
         }
 
         public override bool Unload()

@@ -24,12 +24,16 @@ namespace SaS1SplitScreen
         private static bool _splitActive;
         private static bool _initialSnapDone;
         private static bool _snapLogged;
+        private static bool _mainSnapLogged;
 
         [HarmonyPatch(typeof(PlayerMgr), "Update")]
         [HarmonyPostfix]
         [HarmonyPriority(Priority.Last)]
         private static void PlayerMgr_Update_Postfix()
         {
+            if (SplitScreenState.ModActive)
+                SnapMainCamera();
+
             bool split = GameStateManager.splitScreenCoopMode && SplitScreenState.ModActive;
             if (!split)
             {
@@ -59,6 +63,51 @@ namespace SaS1SplitScreen
                 return;
 
             SnapCoopCamera();
+        }
+
+        /// <summary>
+        ///     The arena/vanquish camera state can leave the host camera at zero or at a stale target.
+        ///     Outside a real takeover, a scroll that far from the host character can only be bad.
+        /// </summary>
+        private static void SnapMainCamera()
+        {
+            try
+            {
+                if (CameraTakeover.GetReason() != null)
+                    return;
+
+                Player p1 = SplitScreenState.MainPlayer;
+                Character c1 = SplitScreenState.MainCharacter;
+                if (p1?.camMgr == null || c1 == null)
+                    return;
+
+                Vector2 scroll = p1.camMgr.scroll;
+                bool invalid = float.IsNaN(scroll.X) || float.IsNaN(scroll.Y) ||
+                               float.IsInfinity(scroll.X) || float.IsInfinity(scroll.Y);
+                if (!invalid)
+                {
+                    bool atOrigin = scroll == Vector2.Zero && c1.loc.LengthSquared() > 1000f * 1000f;
+                    invalid = atOrigin || Vector2.DistanceSquared(scroll, c1.loc) > 2500f * 2500f;
+                }
+                if (!invalid)
+                    return;
+
+                p1.camMgr.scroll = c1.loc;
+                p1.camMgr.gScroll = c1.loc;
+                ScrollManager.scroll = c1.loc;
+                ScrollManager.zoom = IsSaneZoom(p1.camMgr.zoom) ? p1.camMgr.zoom : 1f;
+                ScrollManager.UpdateCannedValues();
+
+                if (!_mainSnapLogged)
+                {
+                    _mainSnapLogged = true;
+                    Info("Recovered the host camera from an invalid scroll.");
+                }
+            }
+            catch (Exception ex)
+            {
+                Warn("Host camera recovery failed: " + ex.Message);
+            }
         }
 
         private static bool SnapCoopCamera()

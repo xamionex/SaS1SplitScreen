@@ -54,6 +54,9 @@ namespace SaS1SplitScreen
         public static readonly Action PlayCancel = AccessTools.MethodDelegate<Action>(AccessTools.Method(typeof(ProjectTower.audio.Sound), "PlayCancel"));
         public static readonly Action PlayAccept = AccessTools.MethodDelegate<Action>(AccessTools.Method(typeof(ProjectTower.audio.Sound), "PlayAccept"));
 
+        public static readonly Action<Player, Character> WriteCharSave =
+            AccessTools.MethodDelegate<Action<Player, Character>>(AccessTools.Method(typeof(Player), "WriteCharSave", new[] { typeof(Character) }));
+
         public static Character CharacterOf(Player p)
         {
             return p != null && p.charIdx >= 0 && CharMgr.character != null && p.charIdx < CharMgr.character.Length
