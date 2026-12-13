@@ -2,6 +2,12 @@
 
 [size=4][b]Features[/b][/size]
 [list]
+[*]Salt and Sacrifice style menu co-op. Player 2 joins from the main menu with a second controller and gets the right half of the menu.[/*]
+[*]Both players pick Load Game or New Game independently. Load/Load, Load/New, New/Load and New/New all work.[/*]
+[*]On-screen character naming for the co-op creators. The keyboard name screen is skipped.[/*]
+[*]When either player creates a new character, both start at the vanilla new-game start and play the intro. A loaded character keeps gear and progress.[/*]
+[*]Co-op characters follow the sellsword hiring rules: same enhanced/classic mode, seed, and Random Items and Random Monsters challenges, not dead, and no challenge run.[/*]
+[*]Player 2 can leave the menu with Exit or cancel. Player 1 can then start alone.[/*]
 [*]Left/right split for local co-op. Only left/right is supported, and Steam remote co-op is unchanged.[/*]
 [*]Zoom is always shared while split. Player 1's camera sets the zoom for both halves, including during boss intros and arena takeovers.[/*]
 [*]Reuses the vanilla render targets, viewport and camera setup.[/*]
@@ -13,6 +19,9 @@
 [*]An uninitialized P2 camera starts on the co-op character instead of the map origin.[/*]
 [*]Settings in Mod Options under the Split Screen tab, or in BepInEx/config/amione.SaS1SplitScreen.cfg.[/*]
 [/list]
+
+[size=4][b]Main menu co-op[/b][/size]
+Player 2 needs a gamepad. Player 1 can stay on keyboard and mouse. Press A or Start on the second controller at the main menu to join. Player 2's enhanced/classic mode, seed and challenge settings lock to Player 1's; class, appearance, supplies and name are free. Challenge runs cannot be joined, and Player 2 can leave so Player 1 can start alone. JoinFromMainMenu in the config turns the feature on or off and does not require the split renderer.
 
 [size=4][b]Installation instructions[/b][/size]
 [b][url=https://www.nexusmods.com/saltandsanctuary/mods/109]Requires SaltedBepInEx[/url][/b]

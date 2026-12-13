@@ -13,6 +13,9 @@ using ProjectTower.character.update;
 using ProjectTower.director;
 using ProjectTower.game;
 using ProjectTower.map;
+using ProjectTower.menu;
+using ProjectTower.menu.levels;
+using ProjectTower.menu.levels.createCharacter;
 using ProjectTower.player;
 
 namespace SaS1SplitScreen
@@ -59,6 +62,24 @@ namespace SaS1SplitScreen
             VerifyPatch(typeof(Sound), "Play3DSound", "transpiler");
             VerifyPatch(typeof(PortalGlowMgr), "Draw", "prefix");
             VerifyPatch(typeof(PlayerDraw), "Draw", "transpiler");
+            VerifyPatch(typeof(MenuMgr), "Update", "prefix");
+            VerifyPatch(typeof(MenuMgr), "Update", "postfix");
+            VerifyPatch(typeof(MenuMgr), "Draw", "prefix");
+            VerifyPatch(typeof(GameDraw), "DrawMenu", "prefix");
+            VerifyPatch(typeof(GameDraw), "DrawMenu", "postfix");
+            VerifyPatch(typeof(GameUpdate), "Update", "postfix");
+            VerifyPatch(typeof(Main), "Select", "prefix");
+            VerifyPatch(typeof(Main), "Cancel", "prefix");
+            VerifyPatch(typeof(CharListLevel), "Select", "prefix");
+            VerifyPatch(typeof(CharListLevel), "Cancel", "postfix");
+            VerifyPatch(typeof(VentureForth), "Select", "prefix");
+            VerifyPatch(typeof(VentureForth), "Cancel", "postfix");
+            VerifyPatch(typeof(CreateCharacter), "Select", "prefix");
+            VerifyPatch(typeof(PressStart), "Select", "postfix");
+            VerifyPatch(typeof(SelectName), "SelectedUpdate", "prefix");
+            VerifyPatch(typeof(SelectName), "SelectedDraw", "prefix");
+            VerifyPatch(typeof(SelectName), "Select", "prefix");
+            VerifyPatch(typeof(SelectName), "Cancel", "prefix");
 
             Log.LogInfo(PluginInfo.PluginName + " v" + PluginInfo.PluginVersion + " loaded.");
         }
@@ -138,6 +159,8 @@ namespace SaS1SplitScreen
         {
             SaS1ModOptions.SaS1ModOptions.RegisterConfig(GlobalSettings.SplitscreenEnabled, "Split Screen",
                 "Display", "Enabled", 1);
+            SaS1ModOptions.SaS1ModOptions.RegisterConfig(GlobalSettings.JoinFromMainMenu, "Split Screen",
+                "Display", "Player 2 Joins From Main Menu", 4);
             SaS1ModOptions.SaS1ModOptions.RegisterConfig(GlobalSettings.SoundCentralized, "Split Screen",
                 "Display", "Centralized Audio", 2);
             SaS1ModOptions.SaS1ModOptions.RegisterConfig(GlobalSettings.SoundSplit, "Split Screen",

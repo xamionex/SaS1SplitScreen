@@ -8,6 +8,7 @@ namespace SaS1SplitScreen
         internal const string ModeCustomDistance = "Custom Distance";
 
         internal static ConfigEntry<bool> SplitscreenEnabled;
+        internal static ConfigEntry<bool> JoinFromMainMenu;
         internal static ConfigEntry<bool> IndependentDoors;
         internal static ConfigEntry<bool> AutoDisableWhenClose;
         internal static ConfigEntry<bool> AutoDisableInBossFights;
@@ -24,6 +25,9 @@ namespace SaS1SplitScreen
 
             SplitscreenEnabled = cfg.Bind(section, "Enabled", true,
                 "Enable the dormant split-screen co-op render path when local co-op starts.");
+
+            JoinFromMainMenu = cfg.Bind(section, "JoinFromMainMenu", true,
+                "Player 2 can join from the main menu with a second controller and pick or create a character before the game starts. This skips the sellsword hire. Works with split rendering on or off.");
 
             IndependentDoors = cfg.Bind(section, "IndependentDoors", true,
                 "When enabled, walking through a layer door moves only the triggering player. The other player stays where they are. Boss arena entry still pulls both players in.");

@@ -10,6 +10,17 @@ This mod is part of the Salt and Sacrifice mod port for Salt and Sanctuary. It r
 
 ## Features
 
+- Salt and Sacrifice style menu co-op: Player 2 joins from the main menu with a second
+  controller and gets the right half of the menu. Both players pick Load Game or New Game
+  independently, so Load/Load, Load/New, New/Load and New/New all work.
+- On-screen character naming for the co-op creators. The keyboard name screen is skipped for
+  both players.
+- When either player creates a new character, both start at the vanilla new-game start and play
+  the intro. A loaded character keeps their gear and progress.
+- Co-op characters follow the sellsword hiring rules: same enhanced/classic mode, seed, and
+  Random Items and Random Monsters challenges, not dead, and no challenge run.
+- Player 2 can leave the menu with Exit or cancel without starting the game. Player 1 can then
+  start alone.
 - Left/right split for local co-op.
 - Zoom is always shared while split. Player 1's camera sets the zoom for both halves, including
   during boss intros and arena takeovers. There is no per-player zoom setting.
@@ -33,6 +44,14 @@ This mod is part of the Salt and Sacrifice mod port for Salt and Sanctuary. It r
   and boss effects.
 - Only the left/right split is supported.
 - Steam remote co-op is unchanged. This is for local co-op.
+- Menu co-op needs Player 2 to use a gamepad. Player 1 can stay on keyboard and mouse. Press A
+  or Start on the second controller at the main menu to join.
+- Player 2's enhanced/classic mode, seed and challenge settings lock to Player 1's. Class,
+  appearance, supplies and name are free.
+- Challenge runs (hardcore, loadout, armor, shield or healing challenges) cannot be joined.
+  Player 2 can leave and Player 1 can start the run alone.
+- If Player 2's saved character has unusable placeholder inventory entries, they are skipped for
+  the co-op load so the game's hire check does not crash. The save list itself is left unchanged.
 - Auto-disable and independent doors are new behavior. The six checks below and the independent
   door handoff are still pending.
 - Independent doors keep the triggering player on the new layer. The boss arena pull still moves
