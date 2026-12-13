@@ -21,6 +21,17 @@ This mod is part of the Salt and Sacrifice mod port for Salt and Sanctuary. It r
   Random Items and Random Monsters challenges, not dead, and no challenge run.
 - Player 2 can leave the menu with Exit or cancel without starting the game. Player 1 can then
   start alone.
+- Co-op progress sync: Player 2's save follows the host's checkpoints, and the host's world
+  progress and sanctuary claims can be merged or replaced. Player 2's stats, gear, salt and
+  inventory stay their own.
+- Loot modes: Shared gives both players every pickup, Personal gives each player what they pick
+  with keys, brands and materials still shared, and Vanilla keeps the sellsword salt/shard
+  replacement.
+- Save Characters on Leave controls whether Player 1, Player 2 or both are written when Player 2
+  leaves an in-game session.
+- Boss arenas activate for the co-op player even when Player 1 is far, and completed arenas no
+  longer reactivate or pull the camera to a stale target.
+- The host camera recovers if a vanquish or arena sequence leaves it at the map origin.
 - Left/right split for local co-op.
 - Zoom is always shared while split. Player 1's camera sets the zoom for both halves, including
   during boss intros and arena takeovers. There is no per-player zoom setting.
@@ -50,10 +61,23 @@ This mod is part of the Salt and Sacrifice mod port for Salt and Sanctuary. It r
   appearance, supplies and name are free.
 - Challenge runs (hardcore, loadout, armor, shield or healing challenges) cannot be joined.
   Player 2 can leave and Player 1 can start the run alone.
+- Co-op progress settings live in Mod Options under Split Screen, Co-op Progress. Sync Progress
+  Merge keeps Player 2's own world progress and adds the host's; Replace overwrites Player 2's
+  world progress and checkpoint with the host's; Vanilla leaves the stock sellsword save behavior.
+- Sanctuary Sync merges or replaces the host's claimed sanctuaries, pilgrims and visit counts the
+  same way. Player 2's creed standing, creed levels and NG+ tier stay personal.
+- Player 2's save is written alongside the host's at sanctuary rests, sanctuary claims, fast
+  travel, death and end-game transitions. Force-closing the game loses unsaved progress just like
+  solo play.
+- Save Characters on Leave covers the in-game co-op leave, not the normal quit menu. The game
+  already saves both characters when quitting through its own menus.
+- Shared loot duplicates chest, map and enemy pickups for both players. Personal keeps first-come
+  loot; keys, brands and materials are still shared so neither player is locked out. Vanilla keeps
+  the salt/health shard replacement for Player 2.
 - If Player 2's saved character has unusable placeholder inventory entries, they are skipped for
   the co-op load so the game's hire check does not crash. The save list itself is left unchanged.
-- Auto-disable and independent doors are new behavior. The six checks below and the independent
-  door handoff are still pending.
+- Auto-disable and independent doors are new behavior. The checks below cover the split behavior,
+  the arena handoff and the co-op progress settings.
 - Independent doors keep the triggering player on the new layer. The boss arena pull still moves
   the other player into the arena.
 - Portal glow lists are kept per player, so indoor and outdoor door glows stay visible in P2's half
@@ -78,12 +102,20 @@ This mod is part of the Salt and Sacrifice mod port for Salt and Sanctuary. It r
    double-advance, and fast travel does not auto-merge mid-warp.
 3. P2 enters a boss arena while P1 is far and not in another arena. The boss fight must start and
    P1 must be pulled in.
-4. P1 sits at a sanctuary and P2 walks to the first tower boss. The boss must spawn and the fight
+4. Kill a boss with P2 inside the arena and P1 outside. The arena must not keep reactivating after
+   the vanquish, and the host camera must stay on P1.
+5. Rest at a sanctuary in co-op, then load P2 solo. P2 must start at the same sanctuary with the
+   host's world progress and their own gear, level and inventory.
+6. In Shared loot, have P2 open a chest; both players must receive the real item. In Personal, only
+   P2 receives it while keys and brands still reach both.
+7. P2 leaves through the in-game co-op bell. The configured character saves must be written before
+   the split closes.
+8. P1 sits at a sanctuary and P2 walks to the first tower boss. The boss must spawn and the fight
    must start.
-5. With Auto-Disable When Close off, resting at a sanctuary with both players together must keep
+9. With Auto-Disable When Close off, resting at a sanctuary with both players together must keep
    the split view.
-6. During a boss takeover, moving the players apart must keep the shared view until the takeover
-   ends.
+10. During a boss takeover, moving the players apart must keep the shared view until the takeover
+    ends.
 
 ## Build
 
