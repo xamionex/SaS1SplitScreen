@@ -39,6 +39,10 @@ namespace SaS1SplitScreen
             }
             if (IsSkillTreeMenu(__instance != null ? __instance.menuMgr : null))
             {
+                if (MenuScalingOn())
+                {
+                    scale *= Scale(GlobalSettings.MenuScale);
+                }
                 scale *= Scale(GlobalSettings.SkillTreeScale);
                 return;
             }
