@@ -1,10 +1,14 @@
 using System;
 using System.Collections.Generic;
 using HarmonyLib;
+using MapEdit;
+using Microsoft.Xna.Framework;
 using ProjectTower;
 using ProjectTower.character;
 using ProjectTower.gamestate;
+using ProjectTower.map;
 using ProjectTower.player;
+using ProjectTower.sanctuary;
 using ProjectTower.storage;
 
 namespace SaS1SplitScreen
@@ -49,6 +53,7 @@ namespace SaS1SplitScreen
 
         private static bool _loggedSave;
         private static bool _loggedAdapt;
+        private static bool _leaveSaves;
 
         internal static bool LocalCoopActive =>
             GameStateManager.gameState == 1 &&
@@ -162,11 +167,27 @@ namespace SaS1SplitScreen
                 }
                 if (mode == CoopLeaveMode.Player1 || mode == CoopLeaveMode.Both)
                 {
-                    SaveCharacter(MainPlayer, MainCharacter);
+                    _leaveSaves = true;
+                    try
+                    {
+                        SaveCharacter(MainPlayer, MainCharacter);
+                    }
+                    finally
+                    {
+                        _leaveSaves = false;
+                    }
                 }
                 if (mode == CoopLeaveMode.Player2 || mode == CoopLeaveMode.Both)
                 {
-                    SaveCharacter(p, CoopCharacter);
+                    _leaveSaves = true;
+                    try
+                    {
+                        SaveCharacter(p, CoopCharacter);
+                    }
+                    finally
+                    {
+                        _leaveSaves = false;
+                    }
                 }
                 Info("Saved characters on co-op leave: " + mode + ".");
             }
@@ -199,8 +220,16 @@ namespace SaS1SplitScreen
                 }
                 Player coop = CoopPlayer;
                 Player main = MainPlayer;
-                if (coop == null || main == null || player != coop || player == main)
+                if (coop == null || main == null || player != coop)
                 {
+                    if (_leaveSaves && player == main)
+                    {
+                        Player mainCopy = StoragePlayer(job);
+                        if (mainCopy != null)
+                        {
+                            ApplyLastSanctuarySpawn(mainCopy, mainCopy.lastSanctuaryIdx, "Player 1");
+                        }
+                    }
                     return;
                 }
                 Player copy = StoragePlayer(job);
@@ -210,6 +239,33 @@ namespace SaS1SplitScreen
                 }
 
                 CoopProgressMode progress = ProgressMode;
+                if (_leaveSaves)
+                {
+                    // A leave save should put each character back at a sanctuary, never at the
+                    // spot where the co-op session ended. Merge keeps Player 2's own checkpoint;
+                    // Replace still follows the host's checkpoint, normalized to its sanctuary.
+                    if (progress == CoopProgressMode.Replace)
+                    {
+                        copy.lastSanctuaryIdx = main.lastSanctuaryIdx;
+                        ApplyWorldFlags(copy, main, progress);
+                    }
+                    else if (progress == CoopProgressMode.Merge)
+                    {
+                        ApplyWorldFlags(copy, main, progress);
+                    }
+
+                    CoopSanctuaryMode leaveSanctuary = SanctuaryMode;
+                    if (leaveSanctuary != CoopSanctuaryMode.Vanilla)
+                    {
+                        ApplySanctuaries(copy, main, leaveSanctuary);
+                    }
+
+                    ApplyLastSanctuarySpawn(copy, copy.lastSanctuaryIdx, "Player 2");
+                    Info("Player 2 leave save: " + progress + " progress, " + leaveSanctuary + " sanctuaries, "
+                        + copy.flags.Count + " flags.");
+                    return;
+                }
+
                 if (progress != CoopProgressMode.Vanilla)
                 {
                     copy.respawnLoc = main.respawnLoc;
@@ -238,6 +294,37 @@ namespace SaS1SplitScreen
             {
                 Warn("Could not adapt Player 2's save copy: " + ex.Message);
             }
+        }
+
+        /// <summary>
+        /// Puts a leave save back at the sanctuary it last used. The save file spawns at
+        /// respawnLoc, so this must be the sanctuary rather than the live character position.
+        /// </summary>
+        private static void ApplyLastSanctuarySpawn(Player copy, int sanctuaryIdx, string who)
+        {
+            if (copy == null || sanctuaryIdx < 0)
+            {
+                return;
+            }
+            Sanctuary[] sanctuaries = MapMgr.sanctuaryMgr != null ? MapMgr.sanctuaryMgr.sanctuaries : null;
+            if (sanctuaries == null || sanctuaryIdx >= sanctuaries.Length)
+            {
+                return;
+            }
+            Sanctuary sanctuary = sanctuaries[sanctuaryIdx];
+            if (sanctuary == null)
+            {
+                return;
+            }
+
+            Vector2 old = copy.respawnLoc;
+            Vector2 loc = sanctuary.loc;
+            loc.Y = CharCols.GetGround(loc);
+            copy.respawnLoc = loc;
+            copy.sanctuaryRespawnLoc = loc;
+            Info(who + " leave save spawn: sanctuary " + sanctuaryIdx + " at "
+                + loc.X.ToString("0") + "," + loc.Y.ToString("0") + " (was "
+                + old.X.ToString("0") + "," + old.Y.ToString("0") + ").");
         }
 
         private static void ApplyWorldFlags(Player copy, Player main, CoopProgressMode mode)
