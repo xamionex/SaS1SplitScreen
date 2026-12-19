@@ -27,8 +27,8 @@ This mod is part of the Salt and Sacrifice mod port for Salt and Sanctuary. It r
 - Loot modes: Shared gives both players every pickup, Personal gives each player what they pick
   with keys, brands and materials still shared, and Vanilla keeps the sellsword salt/shard
   replacement.
-- Save Characters on Leave controls whether Player 1, Player 2 or both are written when Player 2
-  leaves an in-game session.
+- With SaS1Tweaks, its Save Characters On Leave setting (default Off) controls whether Player 1,
+  Player 2 or both are written when Player 2 leaves an in-game session.
 - Boss arenas activate for the co-op player even when Player 1 is far, and completed arenas no
   longer reactivate or pull the camera to a stale target.
 - The host camera recovers if a vanquish or arena sequence leaves it at the map origin.
@@ -69,8 +69,8 @@ This mod is part of the Salt and Sacrifice mod port for Salt and Sanctuary. It r
 - Player 2's save is written alongside the host's at sanctuary rests, sanctuary claims, fast
   travel, death and end-game transitions. Force-closing the game loses unsaved progress just like
   solo play.
-- Save Characters on Leave covers the in-game co-op leave, not the normal quit menu. The game
-  already saves both characters when quitting through its own menus.
+- Saving on co-op leave needs SaS1Tweaks. The game already saves both characters when quitting
+  through its own menus.
 - Shared loot duplicates chest, map and enemy pickups for both players. Personal keeps first-come
   loot; keys, brands and materials are still shared so neither player is locked out. Vanilla keeps
   the salt/health shard replacement for Player 2.

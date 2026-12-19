@@ -25,22 +25,16 @@ namespace SaS1SplitScreen
         internal static ConfigEntry<string> SyncProgress;
         internal static ConfigEntry<string> LootType;
         internal static ConfigEntry<string> SanctuarySync;
-        internal static ConfigEntry<string> SaveOnLeave;
 
         internal const string ModeVanilla = "Vanilla";
         internal const string ModeMerge = "Merge";
         internal const string ModeReplace = "Replace";
         internal const string ModeShared = "Shared";
         internal const string ModePersonal = "Personal";
-        internal const string LeaveOff = "Off";
-        internal const string LeavePlayer1 = "Only Player 1";
-        internal const string LeavePlayer2 = "Only Player 2";
-        internal const string LeaveBoth = "Both Players";
 
         internal static readonly string[] ProgressModes = { ModeVanilla, ModeMerge, ModeReplace };
         internal static readonly string[] LootModes = { ModeVanilla, ModeShared, ModePersonal };
         internal static readonly string[] SanctuaryModes = { ModeVanilla, ModeMerge, ModeReplace };
-        internal static readonly string[] LeaveModes = { LeaveOff, LeavePlayer1, LeavePlayer2, LeaveBoth };
 
         internal static readonly string[] DistanceModes = { ModeScreenWidth, ModeCustomDistance };
 
@@ -110,11 +104,6 @@ namespace SaS1SplitScreen
                 new ConfigDescription(
                     "How the host's claimed sanctuaries, pilgrims and visit counts are copied into Player 2's save. Vanilla keeps Player 2's table. Merge keeps Player 2's own claims and adds the host's. Replace uses the host's table.",
                     new AcceptableValueList<string>(SanctuaryModes)));
-
-            SaveOnLeave = cfg.Bind(section, "SaveOnLeave", LeaveBoth,
-                new ConfigDescription(
-                    "Which character saves are written when Player 2 leaves an in-game co-op session. The normal quit menu saves are handled by the game separately.",
-                    new AcceptableValueList<string>(LeaveModes)));
         }
 
         private static bool HasKey(ConfigFile cfg, string key)

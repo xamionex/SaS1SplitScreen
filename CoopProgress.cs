@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using BepInEx.Configuration;
 using HarmonyLib;
 using MapEdit;
 using Microsoft.Xna.Framework;
@@ -69,7 +70,17 @@ namespace SaS1SplitScreen
         internal static CoopProgressMode ProgressMode => ParseProgress(GlobalSettings.SyncProgress != null ? GlobalSettings.SyncProgress.Value : null);
         internal static CoopLootMode LootMode => ParseLoot(GlobalSettings.LootType != null ? GlobalSettings.LootType.Value : null);
         internal static CoopSanctuaryMode SanctuaryMode => ParseSanctuary(GlobalSettings.SanctuarySync != null ? GlobalSettings.SanctuarySync.Value : null);
-        internal static CoopLeaveMode LeaveMode => ParseLeave(GlobalSettings.SaveOnLeave != null ? GlobalSettings.SaveOnLeave.Value : null);
+        // The setting lives in SaS1Tweaks, which is optional, so it is read by reflection. Without it nothing is saved on leave.
+        internal static CoopLeaveMode LeaveMode
+        {
+            get
+            {
+                Type settings = AccessTools.TypeByName("SaS1Tweaks.GlobalSettings");
+                var entry = settings == null ? null
+                    : AccessTools.Field(settings, "SaveOnLeave")?.GetValue(null) as ConfigEntry<string>;
+                return ParseLeave(entry?.Value);
+            }
+        }
 
         internal static CoopProgressMode ParseProgress(string value)
         {
@@ -100,13 +111,13 @@ namespace SaS1SplitScreen
 
         internal static CoopLeaveMode ParseLeave(string value)
         {
-            if (string.Equals(value, GlobalSettings.LeaveOff, StringComparison.OrdinalIgnoreCase))
-                return CoopLeaveMode.Off;
-            if (string.Equals(value, GlobalSettings.LeavePlayer1, StringComparison.OrdinalIgnoreCase))
+            if (string.Equals(value, "Only Player 1", StringComparison.OrdinalIgnoreCase))
                 return CoopLeaveMode.Player1;
-            if (string.Equals(value, GlobalSettings.LeavePlayer2, StringComparison.OrdinalIgnoreCase))
+            if (string.Equals(value, "Only Player 2", StringComparison.OrdinalIgnoreCase))
                 return CoopLeaveMode.Player2;
-            return CoopLeaveMode.Both;
+            if (string.Equals(value, "Both Players", StringComparison.OrdinalIgnoreCase))
+                return CoopLeaveMode.Both;
+            return CoopLeaveMode.Off;
         }
 
         /// <summary>Player 1 saved at a normal save point. Write Player 2's character alongside it.</summary>

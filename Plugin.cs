@@ -211,8 +211,6 @@ namespace SaS1SplitScreen
                 "Co-op Progress", "Loot Type", 2, false, GlobalSettings.LootModes);
             SaS1ModOptions.SaS1ModOptions.RegisterConfig(GlobalSettings.SanctuarySync, "Split Screen",
                 "Co-op Progress", "Sanctuary Sync", 3, false, GlobalSettings.SanctuaryModes);
-            SaS1ModOptions.SaS1ModOptions.RegisterConfig(GlobalSettings.SaveOnLeave, "Split Screen",
-                "Co-op Progress", "Save Characters on Leave", 4, false, GlobalSettings.LeaveModes);
         }
 
         public override bool Unload()
