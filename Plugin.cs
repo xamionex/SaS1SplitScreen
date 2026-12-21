@@ -94,6 +94,7 @@ namespace SaS1SplitScreen
             VerifyPatch(typeof(VentureForth), "Select", "prefix");
             VerifyPatch(typeof(VentureForth), "Cancel", "postfix");
             VerifyPatch(typeof(CreateCharacter), "Select", "prefix");
+            VerifyPatch(typeof(PressStart), "Select", "prefix");
             VerifyPatch(typeof(PressStart), "Select", "postfix");
             VerifyPatch(typeof(SelectName), "SelectedUpdate", "prefix");
             VerifyPatch(typeof(SelectName), "SelectedDraw", "prefix");
@@ -180,12 +181,14 @@ namespace SaS1SplitScreen
                 "Display", "Enabled", 1);
             SaS1ModOptions.SaS1ModOptions.RegisterConfig(GlobalSettings.JoinFromMainMenu, "Split Screen",
                 "Display", "Player 2 Joins From Main Menu", 4);
+            SaS1ModOptions.SaS1ModOptions.RegisterConfig(GlobalSettings.ControllerJoinsAsPlayer2, "Split Screen",
+                "Display", "First Controller Can Be Player 2", 5);
             SaS1ModOptions.SaS1ModOptions.RegisterConfig(GlobalSettings.MenuScalingEnabled, "Split Screen",
-                "Display", "Menu Scaling", 5);
+                "Display", "Menu Scaling", 6);
             SaS1ModOptions.SaS1ModOptions.RegisterConfig(GlobalSettings.MenuScale, "Split Screen",
-                "Display", "Scaling of Menus", 6, false, null, true);
+                "Display", "Scaling of Menus", 7, false, null, true);
             SaS1ModOptions.SaS1ModOptions.RegisterConfig(GlobalSettings.SkillTreeScale, "Split Screen",
-                "Display", "Skill Tree Scale", 7, false, null, true);
+                "Display", "Skill Tree Scale", 8, false, null, true);
             SaS1ModOptions.SaS1ModOptions.RegisterConfig(GlobalSettings.SoundCentralized, "Split Screen",
                 "Display", "Centralized Audio", 2);
             SaS1ModOptions.SaS1ModOptions.RegisterConfig(GlobalSettings.SoundSplit, "Split Screen",

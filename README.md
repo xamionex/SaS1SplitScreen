@@ -10,7 +10,7 @@ This mod is part of the Salt and Sacrifice mod port for Salt and Sanctuary. It r
 
 ## Features
 
-- Salt and Sacrifice style menu co-op: Player 2 joins from the main menu with a second
+- Salt and Sacrifice style menu co-op: Player 2 joins from the main menu with a
   controller and gets the right half of the menu. Both players pick Load Game or New Game
   independently, so Load/Load, Load/New, New/Load and New/New all work.
 - On-screen character naming for the co-op creators. The keyboard name screen is skipped for
@@ -56,7 +56,11 @@ This mod is part of the Salt and Sacrifice mod port for Salt and Sanctuary. It r
 - Only the left/right split is supported.
 - Steam remote co-op is unchanged. This is for local co-op.
 - Menu co-op needs Player 2 to use a gamepad. Player 1 can stay on keyboard and mouse. Press A
-  or Start on the second controller at the main menu to join.
+  or Start on a controller at the main menu to join.
+- First Controller Can Be Player 2 (on by default): when Player 1 starts with the keyboard or
+  mouse, the first controller can join as Player 2. If it does not join, it controls Player 1
+  together with the keyboard once the game starts. Starting with the controller still makes it
+  Player 1, and then a second controller is needed. Connect the controller before Player 1 starts.
 - Player 2's enhanced/classic mode, seed and challenge settings lock to Player 1's. Class,
   appearance, supplies and name are free.
 - Challenge runs (hardcore, loadout, armor, shield or healing challenges) cannot be joined.

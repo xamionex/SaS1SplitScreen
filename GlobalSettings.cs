@@ -10,6 +10,7 @@ namespace SaS1SplitScreen
 
         internal static ConfigEntry<bool> SplitscreenEnabled;
         internal static ConfigEntry<bool> JoinFromMainMenu;
+        internal static ConfigEntry<bool> ControllerJoinsAsPlayer2;
         internal static ConfigEntry<bool> IndependentDoors;
         internal static ConfigEntry<bool> AutoDisableWhenClose;
         internal static ConfigEntry<bool> AutoDisableInBossFights;
@@ -47,6 +48,9 @@ namespace SaS1SplitScreen
 
             JoinFromMainMenu = cfg.Bind(section, "JoinFromMainMenu", true,
                 "Player 2 can join from the main menu with a second controller and pick or create a character before the game starts. This skips the sellsword hire. Works with split rendering on or off.");
+
+            ControllerJoinsAsPlayer2 = cfg.Bind(section, "ControllerJoinsAsPlayer2", true,
+                "When Player 1 starts with the keyboard or mouse, the first controller can join from the main menu as Player 2. Needs JoinFromMainMenu. If it does not join, it controls Player 1 together with the keyboard once the game starts. When disabled, the first controller belongs to Player 1 and a second controller is needed to join.");
 
             IndependentDoors = cfg.Bind(section, "IndependentDoors", true,
                 "When enabled, walking through a layer door moves only the triggering player. The other player stays where they are. Boss arena entry still pulls both players in.");
